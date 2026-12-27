@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>International Press | Daffodil IMUN ’26</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#040b1a;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.orb{position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;filter:blur(70px);opacity:.42;animation:roam 16s ease-in-out infinite alternate}
+.o1{background:radial-gradient(#2f6bff,#0000 65%);top:-30vmax;left:-25vmax}.o2{background:radial-gradient(#12a06a,#0000 65%);bottom:-35vmax;right:-30vmax;animation-delay:-8s}
+main{max-width:540px;margin:auto;padding:36px 16px 60px}
+header{text-align:center;margin-bottom:26px}
+header img{width:170px;animation:shot 1.4s cubic-bezier(.2,1.4,.3,1) both,float 5s 1.4s ease-in-out infinite}
+h1{margin:14px 0 6px;font-size:clamp(2rem,9vw,3rem);letter-spacing:-.035em;background:linear-gradient(100deg,#fff 40%,#7d8597 50%,#fff 60%) 0/250%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 4s linear infinite}
+header p{margin:0;color:#a1a1a6}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff453a;margin-right:8px;animation:live 1.6s infinite}
+.glass{background:#ffffff0f;border:1px solid #ffffff1f;border-radius:26px;backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px #ffffff1a;padding:18px;margin-bottom:14px;animation:rise .8s cubic-bezier(.2,1.2,.3,1) both}
+.glass:nth-of-type(2){animation-delay:.1s}.glass:nth-of-type(3){animation-delay:.2s}
+h2{font-size:.95rem;margin:0 0 10px;color:#d1d1d6;font-weight:600}
+select,input[type=url],textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:#ffffff12;border:1px solid transparent;border-radius:14px;padding:13px 14px;outline:0;transition:.3s}
+select:focus,input[type=url]:focus,textarea:focus{border-color:#0a84ff;box-shadow:0 0 0 4px #0a84ff40}option{color:#000}textarea{min-height:170px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;padding:11px 15px;border-radius:99px;background:#ffffff12;cursor:pointer;transition:transform .35s cubic-bezier(.2,2,.4,1),background .25s,color .25s}
+.chips span:active{transform:scale(.9)}.chips input:checked+span{background:#f5f5f7;color:#000;font-weight:600;transform:scale(1.05)}
+.chips input:focus-visible+span,#drop:focus-within{outline:2px solid #0a84ff}
+.seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#ffffff12;border-radius:14px;padding:4px}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:11px;background:#636366;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.seg label{position:relative;text-align:center;padding:9px;cursor:pointer}.seg input{position:absolute;opacity:0}.seg label:focus-within{outline:2px solid #0a84ff;border-radius:11px}
+#drop{display:block;text-align:center;border:1.5px dashed #ffffff40;border-radius:14px;padding:20px;cursor:pointer;margin-top:10px;transition:.3s}#drop.on{border-color:#0a84ff;background:#0a84ff22;transform:scale(1.02)}#drop input{position:absolute;opacity:0;width:1px}
+button{position:relative;width:100%;padding:17px;font:inherit;font-weight:600;font-size:1.05rem;border:0;border-radius:99px;background:#f5f5f7;color:#000;cursor:pointer;transition:transform .35s cubic-bezier(.2,2,.4,1)}
+button:hover{transform:scale(1.02)}button:active{transform:scale(.95)}button:disabled{opacity:.6}
+button.busy:after{content:"";position:absolute;right:20px;top:calc(50% - 9px);width:18px;height:18px;border:2px solid #0003;border-top-color:#000;border-radius:50%;animation:spin .7s linear infinite}
+#msg{text-align:center;color:#ff6961;min-height:1.4em}
+#done{position:fixed;inset:0;display:none;place-items:center;background:#000a;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:9}#done.on{display:grid}
+#done .glass{text-align:center;width:min(320px,86vw)}#done path{stroke-dasharray:60;stroke-dashoffset:60;animation:draw .6s .3s forwards}
+.hp{position:absolute;left:-9999px}
+@keyframes roam{to{transform:translate(18vmax,14vmax) scale(1.2)}}@keyframes shot{0%{opacity:0;transform:scale(1.6);filter:blur(12px) brightness(3)}100%{opacity:1;transform:none;filter:none}}
+@keyframes float{50%{transform:translateY(-9px)}}@keyframes sheen{from{background-position:100%}to{background-position:-50%}}
+@keyframes live{50%{opacity:.25}}@keyframes rise{from{opacity:0;transform:translateY(40px) scale(.95)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#done path{stroke-dashoffset:0}}
+.back{position:fixed;inset:0;z-index:-2;background:linear-gradient(#06142e99,#06142ee6 60%,#040b1a),url(campus.jpg) center/cover,url(columns.jpg) center/cover #06142e}
+.hero{position:relative;margin:-36px -16px 20px;padding:14px 16px 22px;background:linear-gradient(#06142e22,#06142e00 50%,#06142e),url(arch.jpg) top/cover;border-radius:0 0 32px 32px}
+.brand{display:flex;justify-content:space-between;align-items:center}.brand img{height:40px;width:auto;animation:none}
+.duo{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:22px}.duo img{width:132px;height:132px;object-fit:contain}.duo img+img{animation-delay:.15s,1.9s}
+.duo i{width:1px;height:90px;background:#ffffff55}
+.tag{font-weight:700;letter-spacing:.02em;color:#8cbcff!important;margin-top:8px!important}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 16px;border-radius:99px;margin:-20px 0 22px}.top img{animation:none}header .top .d{height:34px;width:auto}header .top .m{width:46px;height:46px}
+.emblem{position:relative;width:200px;height:200px;margin:auto;display:grid;place-items:center}
+.emblem:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#0000,#3d8bff,#12d18a,#0000 70%);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0);animation:spin 5s linear infinite}
+header .emblem img{width:150px}
+#committee label{animation:popin .5s cubic-bezier(.2,1.8,.4,1) both}
+#committee input:checked+span{background:linear-gradient(100deg,#1f6fff,#12b981,#1f6fff) 0/200%;color:#fff;animation:flow 2s linear infinite;box-shadow:0 6px 24px #1f6fff88}
+#full{margin:12px 2px 0;min-height:1.4em;color:#8cbcff;font-size:.9rem}#full.go{animation:rise .5s both}
+.ups{display:grid;grid-template-columns:1fr 1fr;gap:10px}.up{position:relative;display:block;text-align:center;padding:18px 10px;border-radius:18px;background:#ffffff12;cursor:pointer;transition:transform .35s cubic-bezier(.2,2,.4,1);overflow-wrap:anywhere}.up:active{transform:scale(.94)}.up:focus-within{outline:2px solid #0a84ff}
+.up b{display:block;margin-bottom:4px}.up small{color:#a1a1a6}.up input{position:absolute;opacity:0;width:1px}.up.has{background:#12b98133;box-shadow:inset 0 0 0 1px #12d18a}
+#bar{height:6px;border-radius:9px;background:#ffffff18;overflow:hidden;margin-top:12px;display:none}#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f6fff,#12d18a);transition:width .4s}
+@keyframes popin{from{opacity:0;transform:scale(.4) translateY(12px)}}@keyframes flow{to{background-position:200%}}
+.emblem:after{content:"";position:absolute;inset:14px;--c:linear-gradient(#fff,#fff);background:var(--c) 0 0/24px 2px,var(--c) 0 0/2px 24px,var(--c) 100% 0/24px 2px,var(--c) 100% 0/2px 24px,var(--c) 0 100%/24px 2px,var(--c) 0 100%/2px 24px,var(--c) 100% 100%/24px 2px,var(--c) 100% 100%/2px 24px;background-repeat:no-repeat;animation:focus 4s ease-in-out infinite}
+header .emblem img{animation:shot 1.4s both,float 5s 1.4s ease-in-out infinite,snap 4s 2s infinite}
+@keyframes focus{0%,35%,100%{transform:scale(1.08);opacity:.5}50%,60%{transform:scale(.94);opacity:1}}
+@keyframes snap{0%,8%,100%{filter:none}3%{filter:brightness(2.5) drop-shadow(0 0 26px #fff)}}
+</style></head><body><div class="back"></div><div class="orb o1"></div><div class="orb o2"></div><main>
+<header><div class="top glass"><img class="d" src="diu.png" alt="Daffodil International University"><img class="m" src="mun.png" alt="Daffodil IMUN ’26"></div>
+<div class="emblem"><img src="logo.png" alt="International Press logo"></div><h1>International Press</h1><p><span class="dot"></span>Daffodil International MUN ’26</p></header>
+<form id="f">
+<section class="glass"><h2>News agency</h2><select name="agency" id="agency" required><option value="">Choose your agency</option></select></section>
+<section class="glass"><h2>Committee</h2><div class="chips" id="committee"></div><p id="full" aria-live="polite"></p></section>
+<section class="glass"><h2>Day</h2><div class="seg" id="day"><i id="pill"></i></div><h2 style="margin-top:18px">Type</h2><div class="chips" id="type"></div></section>
+<section class="glass"><h2>News</h2><textarea name="report" id="report" maxlength="30000" placeholder="Write the news…"></textarea></section>
+<section class="glass"><h2>Uploads</h2><div class="ups">
+<label class="up"><b>Interview</b><small>Video or audio</small><input type="file" data-kind="Interview" multiple accept="video/*,audio/*"></label>
+<label class="up"><b>Documentation</b><small>Photos or files</small><input type="file" data-kind="Documentation" multiple accept="image/*,video/*,.pdf,.doc,.docx"></label></div><div id="bar"><i></i></div></section>
+<input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button id="btn">Send to newsroom</button><p id="msg" role="status"></p></form></main>
+<div id="done" role="dialog" aria-label="Report sent"><div class="glass"><svg width="72" height="72" viewBox="0 0 52 52" fill="none" stroke="#30d158" stroke-width="4" stroke-linecap="round"><path d="M12 27l10 10 19-21"/></svg><h3>Filed to the newsroom</h3><p id="ref"></p><button id="again">Write another</button></div></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbxrB4mFK8TU6eOgWE7ZR2gWrWklZWTJMrfE0HrvECroeW74t2mOsImDTk1ZmX8YH2Rr2A/exec";
+const $=id=>document.getElementById(id);
+["Reuters","Agence France-Presse","Associated Press","BBC News","Al Jazeera","CNN International","The New York Times","The Guardian","Bloomberg","Deutsche Welle","Xinhua","TASS","NHK World-Japan","The Hindu","Dawn","The Daily Star","Africanews","Sky News","Dhaka Tribune","The Washington Post"].forEach(a=>$("agency").add(new Option(a)));
+const chips=(name,list,checked)=>list.forEach((v,i)=>$(name).insertAdjacentHTML("beforeend",`<label><input type="radio" name="${name}" value="${v}" required ${checked&&!i?"checked":""}><span>${v}</span></label>`));
+chips("committee",["Arab League","DISEC","ICJ","IOM","OPEC","UNDP","UNHRC","UNICEF","UNESCO","জাতীয় সংসদ"]);
+chips("type",["Breaking News","Live Update","Crisis Update"],true);
+const today={28:1,29:2,30:3}[new Date().getDate()]||1;
+[1,2,3].forEach(n=>$("day").insertAdjacentHTML("beforeend",`<label><input type="radio" name="day" value="${n}" ${n==today?"checked":""}>Day ${n}</label>`));
+const slide=n=>$("pill").style.transform=`translateX(${(n-1)*100}%)`;
+slide(today);$("day").onchange=e=>slide(e.target.value);
+const FULL=["League of Arab States","Disarmament and International Security Committee","International Court of Justice","International Organization for Migration","Organization of the Petroleum Exporting Countries","United Nations Development Programme","United Nations Human Rights Council","United Nations Children’s Fund","United Nations Educational, Scientific and Cultural Organization","Jatiya Sangsad, Parliament of Bangladesh"];
+[...$("committee").children].forEach((l,i)=>l.style.animationDelay=i*70+"ms");
+$("committee").onchange=()=>{const p=$("full");p.className="";p.textContent=FULL[[...document.querySelectorAll("[name=committee]")].findIndex(x=>x.checked)];void p.offsetWidth;p.className="go"};
+const inputs=[...document.querySelectorAll("[data-kind]")];
+inputs.forEach(i=>{const s=i.parentNode.querySelector("small"),t=s.textContent;i.show=()=>{const n=i.files.length;s.textContent=n?[...i.files].map(f=>f.name).join(", "):t;i.parentNode.classList.toggle("has",n>0)};i.onchange=i.show});
+const post=async o=>{const r=await(await fetch(API,{method:"POST",body:JSON.stringify(o)})).json();if(!r.ok)throw new Error(r.error);return r};
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
+const CHUNK=5*1024*1024,done=new WeakMap();
+$("f").onsubmit=async e=>{
+ e.preventDefault();
+ const d=Object.fromEntries(new FormData(e.target)),say=t=>$("msg").textContent=t;
+ const files=inputs.flatMap(i=>[...i.files].map(f=>({f,kind:i.dataset.kind})));
+ if(!d.report.trim()&&!files.length)return say("Write the news or add a file.");
+ if(files.some(x=>!x.f.size||x.f.size>5e8))return say("Each file must be under 500 MB and not empty.");
+ say("");$("btn").disabled=true;$("btn").className="busy";$("btn").textContent="Sending";
+ const total=files.reduce((s,x)=>s+x.f.size,0);let sent=0;$("bar").style.display=total?"block":"none";
+ try{
+  d.uploads=[];
+  for(const {f,kind} of files){
+   let sid=done.get(f);
+   if(!sid){
+    sid=(await post({action:"start",kind,day:d.day,committee:d.committee,agency:d.agency,name:f.name,mime:f.type,size:f.size})).sid;
+    for(let at=0;at<f.size;at+=CHUNK){
+     const part=f.slice(at,at+CHUNK);
+     await post({action:"chunk",sid,at,size:f.size,data:await b64(part)});
+     $("bar").firstChild.style.width=(sent+at+part.size)/total*100+"%";
+    }
+    done.set(f,sid);
+   }
+   sent+=f.size;d.uploads.push(sid);
+  }
+  const r=await post(d);
+  $("ref").textContent="Your ID is "+r.id;$("done").classList.add("on");
+  $("report").value="";inputs.forEach(i=>{i.value="";i.show()});$("bar").style.display="none";$("bar").firstChild.style.width=0;
+ }catch(err){say("Not sent. Your work is still here, so try again. ("+err.message+")")}
+ $("btn").disabled=false;$("btn").className="";$("btn").textContent="Send to newsroom";
+};
+$("again").onclick=()=>$("done").classList.remove("on");
+</script></body></html>
