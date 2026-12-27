@@ -145,7 +145,6 @@ header .emblem img{animation:shot 1s both}
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button id="btn">Send to newsroom</button><p id="msg" role="status"></p></form></main>
 <div id="done" role="dialog" aria-label="Story filed"><div class="paper"><p class="kicker">International Press · Daffodil IMUN ’26</p><div class="mast" id="mast"></div><p id="dateline"></p><p id="line"></p><p id="byline"></p><p id="story"></p><div class="stamp">FILED</div><p id="meta"></p><button type="button" id="save">Save front page</button><button type="button" id="again">File another story</button></div></div>
-<div id="tx" role="status"><div class="globe"><i></i><i></i><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40"/><ellipse class="m" cx="50" cy="50" rx="20" ry="40"/><ellipse class="m n" cx="50" cy="50" rx="34" ry="40"/><path d="M10 50h80M16 30h68M16 70h68M50 10v80"/></svg><b></b></div><p class="kicker">Secure newsroom transmission</p><p id="pct"></p><div class="prog"><u id="prog"></u></div><ol id="steps"><li>Preparing dispatch</li><li>Sending to newsroom</li><li>Confirming receipt</li></ol><small>Keep this page open</small></div>
 <button type="button" id="snd"></button>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxrB4mFK8TU6eOgWE7ZR2gWrWklZWTJMrfE0HrvECroeW74t2mOsImDTk1ZmX8YH2Rr2A/exec";
@@ -184,11 +183,6 @@ inputs.forEach(i=>{const s=i.parentNode.querySelector("small"),t=s.textContent;i
 const post=async o=>{const r=await(await fetch(API,{method:"POST",body:JSON.stringify(o)})).json();if(!r.ok)throw new Error(r.error);return r};
 const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(blob)});
 const CHUNK=5*1024*1024,done=new WeakMap();
-let ping;
-const step=n=>[...$("steps").children].forEach((li,i)=>li.className=i<n?"ok":i===n?"on":"");
-const progress=p=>{$("prog").style.width=p+"%";$("pct").textContent=Math.round(p)+"%"};
-const txOn=()=>{$("tx").classList.add("on");step(0);progress(5);ping=setInterval(()=>{tone(1180,.12,.035);tone(1570,.1,.025,.14)},900)};
-const txOff=()=>{clearInterval(ping);$("tx").classList.remove("on")};
 let page={};
 $("save").onclick=()=>{const W=1080,pad=80,c=document.createElement("canvas"),x=c.getContext("2d");
  const wrap=(text,font,max)=>{x.font=font;const out=[];for(const para of text.split("\n")){let line="";for(const word of para.split(" ")){const t=line?line+" "+word:word;if(x.measureText(t).width<=max){line=t;continue}if(line)out.push(line);line="";for(const ch of word){if(x.measureText(line+ch).width>max){out.push(line);line=""}line+=ch}}out.push(line)}return out};
@@ -204,8 +198,8 @@ $("f").onsubmit=async e=>{
  const files=inputs.flatMap(i=>[...i.files].map(f=>({f,kind:i.dataset.kind})));
  if(!d.report.trim()&&!files.length)return say("Write the news or add a file.");
  if(files.some(x=>!x.f.size||x.f.size>5e8))return say("Each file must be under 500 MB and not empty.");
- const body=d.report.trim();const began=Date.now();
- say("");$("btn").disabled=true;$("btn").className="busy";$("btn").textContent="Sending";send();txOn();
+ const body=d.report.trim();
+ say("");$("btn").disabled=true;$("btn").className="busy";$("btn").textContent="Sending";send();
  const total=files.reduce((s,x)=>s+x.f.size,0);let sent=0;$("bar").style.display=total?"block":"none";
  try{
   d.uploads=[];
@@ -217,20 +211,20 @@ $("f").onsubmit=async e=>{
      const part=f.slice(at,at+CHUNK);
      await post({action:"chunk",sid,at,size:f.size,data:await b64(part)});
      $("bar").firstChild.style.width=(sent+at+part.size)/total*100+"%";
-     step(1);progress(5+(sent+at+part.size)/total*80);
+     
     }
     done.set(f,sid);
    }
    sent+=f.size;d.uploads.push(sid);
   }
-  step(files.length?2:1);progress(files.length?90:60);
+  
   const r=await post(d);
-  step(3);progress(100);await new Promise(ok=>setTimeout(ok,Math.max(600,2200-(Date.now()-began))));
-  txOff();thud(.8);page={mast:d.agency,date:(27+Number(d.day))+" December 2026  ·  Day "+d.day+"  ·  "+d.committee,title:d.type+" from "+d.committee,by:"By the "+d.agency+" correspondent",body:body||files.length+" file(s) filed with this story."};
+  
+  thud(.8);page={mast:d.agency,date:(27+Number(d.day))+" December 2026  ·  Day "+d.day+"  ·  "+d.committee,title:d.type+" from "+d.committee,by:"By the "+d.agency+" correspondent",body:body||files.length+" file(s) filed with this story."};
   $("mast").textContent=page.mast;$("dateline").textContent=page.date;$("line").textContent=page.title;$("byline").textContent=page.by;$("story").textContent=page.body;$("meta").textContent="Your story is with the newsroom.";
   $("done").classList.add("on");
   $("report").value="";inputs.forEach(i=>{i.value="";i.show()});$("bar").style.display="none";$("bar").firstChild.style.width=0;
- }catch(err){txOff();say("Not sent. Your work is still here, so try again. ("+err.message+")")}
+ }catch(err){say("Not sent. Your work is still here, so try again. ("+err.message+")")}
  $("btn").disabled=false;$("btn").className="";$("btn").textContent="Send to newsroom";
 };
 $("again").onclick=()=>$("done").classList.remove("on");
