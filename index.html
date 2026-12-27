@@ -55,6 +55,15 @@ header .emblem img{width:150px}
 header .emblem img{animation:shot 1.4s both,float 5s 1.4s ease-in-out infinite,snap 4s 2s infinite}
 @keyframes focus{0%,35%,100%{transform:scale(1.08);opacity:.5}50%,60%{transform:scale(.94);opacity:1}}
 @keyframes snap{0%,8%,100%{filter:none}3%{filter:brightness(2.5) drop-shadow(0 0 26px #fff)}}
+#done .paper{width:min(330px,88vw);background:#f4f4f1;color:#111;border-radius:6px;padding:20px;text-align:center;box-shadow:0 30px 80px #000c}
+#done.on{animation:camflash .6s}#done.on .paper{animation:spinin .9s cubic-bezier(.2,1.2,.3,1) both}
+.mast{font:700 1.7rem Georgia,serif;border-bottom:3px double #111;padding-bottom:8px}
+#line{font:700 1.15rem/1.4 Georgia,serif;margin:14px 0 6px}#meta{color:#555;font-size:.85rem;margin:0}
+.stamp{display:inline-block;margin:18px 0;padding:4px 18px;border:4px solid #d70015;border-radius:8px;color:#d70015;font:900 2rem Impact,sans-serif;letter-spacing:.12em;transform:rotate(-9deg)}
+#done.on .stamp{animation:slam .45s .9s cubic-bezier(.5,0,.8,1) both}
+#done .paper button{background:#111;color:#fff}
+@keyframes spinin{from{opacity:0;transform:scale(.1) rotate(-720deg)}}@keyframes slam{from{opacity:0;transform:scale(3.5) rotate(-25deg)}}
+@keyframes camflash{0%,100%{background-color:#000a}15%{background-color:#fff}}
 </style></head><body><div class="back"></div><div class="orb o1"></div><div class="orb o2"></div><main>
 <header><div class="top glass"><img class="d" src="diu.png" alt="Daffodil International University"><img class="m" src="mun.png" alt="Daffodil IMUN ’26"></div>
 <div class="emblem"><img src="logo.png" alt="International Press logo"></div><h1>International Press</h1><p><span class="dot"></span>Daffodil International MUN ’26</p></header>
@@ -68,7 +77,7 @@ header .emblem img{animation:shot 1.4s both,float 5s 1.4s ease-in-out infinite,s
 <label class="up"><b>Documentation</b><small>Photos or files</small><input type="file" data-kind="Documentation" multiple accept="image/*,video/*,.pdf,.doc,.docx"></label></div><div id="bar"><i></i></div></section>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
 <button id="btn">Send to newsroom</button><p id="msg" role="status"></p></form></main>
-<div id="done" role="dialog" aria-label="Report sent"><div class="glass"><svg width="72" height="72" viewBox="0 0 52 52" fill="none" stroke="#30d158" stroke-width="4" stroke-linecap="round"><path d="M12 27l10 10 19-21"/></svg><h3>Filed to the newsroom</h3><p id="ref"></p><button id="again">Write another</button></div></div>
+<div id="done" role="dialog" aria-label="Story filed"><div class="paper"><div class="mast">The Press Room</div><p id="line"></p><p id="meta"></p><div class="stamp">FILED</div><button id="again">File another story</button></div></div>
 <script>
 const API="https://script.google.com/macros/s/AKfycbxrB4mFK8TU6eOgWE7ZR2gWrWklZWTJMrfE0HrvECroeW74t2mOsImDTk1ZmX8YH2Rr2A/exec";
 const $=id=>document.getElementById(id);
@@ -112,7 +121,7 @@ $("f").onsubmit=async e=>{
    sent+=f.size;d.uploads.push(sid);
   }
   const r=await post(d);
-  $("ref").textContent="Your ID is "+r.id;$("done").classList.add("on");
+  $("line").textContent=d.agency+" reports from "+d.committee;$("meta").textContent="Day "+d.day+", "+d.type+". Your story is with the newsroom.";$("done").classList.add("on");
   $("report").value="";inputs.forEach(i=>{i.value="";i.show()});$("bar").style.display="none";$("bar").firstChild.style.width=0;
  }catch(err){say("Not sent. Your work is still here, so try again. ("+err.message+")")}
  $("btn").disabled=false;$("btn").className="";$("btn").textContent="Send to newsroom";
