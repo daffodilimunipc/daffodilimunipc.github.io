@@ -131,13 +131,14 @@ header .emblem img{animation:shot 1s both}
 #done .paper button{margin-top:8px;padding:13px;border-radius:8px;font-size:.95rem}#done .paper #save{background:transparent;color:#111;border:1px solid #111}
 @keyframes ring{from{stroke-dashoffset:1}}@keyframes soft{from{opacity:0;transform:scale(.94)}}@keyframes sheet{from{opacity:0;transform:translateY(60px)}}
 #snd{position:static;display:block;margin:-40px auto 32px}
+#qbox{margin-top:12px}#qbox[hidden]{display:none}
 </style></head><body><div class="back"></div><div class="orb o1"></div><div class="orb o2"></div><div id="intro" aria-hidden="true"><img class="diu" src="diu.png" alt=""><div class="seal"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg><img src="logo.png" alt=""></div><h3>International Press</h3><hr><p>Truth &nbsp;·&nbsp; Accuracy &nbsp;·&nbsp; Accountability</p><footer><img src="mun.png" alt=""><span>Daffodil International<br>Model United Nations 2026</span></footer></div><main>
 <header class="hero"><div class="top glass"><img class="d" src="diu.png" alt="Daffodil International University"><img class="m" src="mun.png" alt="Daffodil IMUN ’26"></div>
 <div class="emblem"><img src="logo.png" alt="International Press logo"></div><h1>International Press</h1><p><span class="dot"></span>Daffodil International MUN ’26</p></header><div class="ticker"><b>PRESS DESK</b><div><span id="tick"></span></div></div>
 <form id="f">
 <section class="glass"><h2>News agency</h2><select name="agency" id="agency" required><option value="">Choose your agency</option></select></section>
 <section class="glass"><h2>Committee</h2><div class="chips" id="committee"></div><p id="full" aria-live="polite"></p></section>
-<section class="glass"><h2>Day</h2><div class="seg" id="day"><i id="pill"></i></div><p class="note" id="date"></p><h2 style="margin-top:18px">Type</h2><div class="chips" id="type"></div><p class="note" id="status"><span class="dot"></span><span id="statusText"></span></p></section>
+<section class="glass"><h2>Day</h2><div class="seg" id="day"><i id="pill"></i></div><p class="note" id="date"></p><h2 style="margin-top:18px">Type</h2><div class="chips" id="type"></div><p class="note" id="status"><span class="dot"></span><span id="statusText"></span></p><label class="up" id="qbox" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 .01 0M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.1"/></svg><b>Questions</b><small></small><input type="file" data-kind="Questions" multiple accept=".doc,.docx"></label></section>
 <section class="glass"><h2>News</h2><textarea name="report" id="report" maxlength="30000" placeholder="Write the news…"></textarea></section>
 <section class="glass"><h2>Uploads</h2><div class="ups">
 <label class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Interview</b><small>Video or audio</small><input type="file" data-kind="Interview" multiple accept="video/*,audio/*"></label>
@@ -152,13 +153,13 @@ const $=id=>document.getElementById(id);
 ["Reuters","Agence France-Presse","Associated Press","BBC News","Al Jazeera","CNN International","The New York Times","The Guardian","Bloomberg","Deutsche Welle","Xinhua","TASS","NHK World-Japan","The Hindu","Dawn","The Daily Star","Africanews","Sky News","Dhaka Tribune","The Washington Post"].forEach(a=>$("agency").add(new Option(a)));
 const chips=(name,list,checked)=>list.forEach((v,i)=>$(name).insertAdjacentHTML("beforeend",`<label><input type="radio" name="${name}" value="${v}" required ${checked&&!i?"checked":""}><span>${v}</span></label>`));
 chips("committee",["Arab League","DISEC","ICJ","IOM","OPEC","UNDP","UNHRC","UNICEF","UNSC","জাতীয় সংসদ"]);
-chips("type",["Breaking News","Live Update","Crisis Update"],true);
+chips("type",["Breaking News","Live Update","Crisis Update","Questions"],true);
 const today={28:1,29:2,30:3}[new Date().getDate()]||1;
 [1,2,3].forEach(n=>$("day").insertAdjacentHTML("beforeend",`<label><input type="radio" name="day" value="${n}" ${n==today?"checked":""}>Day ${n}</label>`));
 const slide=n=>$("pill").style.transform=`translateX(${(n-1)*100}%)`;
 const fresh=el=>{el.classList.remove("go");void el.offsetWidth;el.classList.add("go")};
 const showDay=n=>{slide(n);$("date").textContent=(27+Number(n))+" December 2026";fresh($("date"))};
-const showType=v=>{$("statusText").textContent={"Breaking News":"Priority dispatch","Live Update":"Live from the committee","Crisis Update":"Crisis desk"}[v];fresh($("status"))};
+const showType=v=>{$("statusText").textContent={"Breaking News":"Priority dispatch","Live Update":"Live from the committee","Crisis Update":"Crisis desk","Questions":"Question desk"}[v];fresh($("status"))};
 let day=today,hl=0;
 const LINES=["The International Press newsroom is open","Verify every fact before you file","Attribute every quote to its source","Report both sides of the debate","Accuracy comes before speed","Add photos or interviews to support your story"];
 const tickText=()=>{const t=$("tick");t.textContent=hl%4===0?"Day "+day+" coverage · "+(27+Number(day))+" December 2026":LINES[(hl-1)%LINES.length];t.classList.remove("in");void t.offsetWidth;t.classList.add("in")};
@@ -174,7 +175,7 @@ const tone=(freq,dur,vol,delay=0,end=freq)=>{if(muted)return;try{const c=ctx(),t
 const shutter=()=>{noise(.025,4200,.5,0,.8,"highpass");tone(180,.04,.12);noise(.05,2400,.6,.085,2)},key=()=>{noise(.012,2800+Math.random()*600,.1,0,3)},thud=d=>{tone(130,.22,.6,d,45);noise(.08,900,.8,d,.7,"lowpass");tone(880,.5,.08,d+.22);tone(1320,.6,.06,d+.32)},send=()=>{shutter();[0,.14,.28].forEach((d,i)=>tone(740+i*220,.09,.07,.2+d))};
 document.addEventListener("change",e=>{if(e.target.closest("#f"))shutter()});$("report").addEventListener("input",key);
 showDay(today);showType("Breaking News");
-$("day").onchange=e=>{showDay(e.target.value);day=e.target.value;hl=0;tickText()};$("type").onchange=e=>showType(e.target.value);
+$("day").onchange=e=>{showDay(e.target.value);day=e.target.value;hl=0;tickText()};$("type").onchange=e=>{showType(e.target.value);const q=$("qbox"),on=e.target.value==="Questions";q.hidden=!on;if(!on){const i=q.querySelector("input");i.value="";if(i.show)i.show()}};
 const FULL=["League of Arab States","Disarmament and International Security Committee","International Court of Justice","International Organization for Migration","Organization of the Petroleum Exporting Countries","United Nations Development Programme","United Nations Human Rights Council","United Nations Children’s Fund","United Nations Security Council","Jatiya Sangsad, Parliament of Bangladesh"];
 [...$("committee").children].forEach((l,i)=>l.style.animationDelay=i*70+"ms");
 $("committee").onchange=()=>{const p=$("full");p.className="";p.textContent=FULL[[...document.querySelectorAll("[name=committee]")].findIndex(x=>x.checked)];void p.offsetWidth;p.className="go"};
@@ -196,6 +197,8 @@ $("f").onsubmit=async e=>{
  e.preventDefault();
  const d=Object.fromEntries(new FormData(e.target)),say=t=>$("msg").textContent=t;
  const files=inputs.flatMap(i=>[...i.files].map(f=>({f,kind:i.dataset.kind})));
+ if(d.type==="Questions"&&!files.some(x=>x.kind==="Questions"))return say("Attach your questions.");
+ if(files.some(x=>x.kind==="Questions"&&!/\.docx?$/i.test(x.f.name)))return say("Questions must be a Microsoft Word file.");
  if(!d.report.trim()&&!files.length)return say("Write the news or add a file.");
  if(files.some(x=>!x.f.size||x.f.size>5e8))return say("Each file must be under 500 MB and not empty.");
  const body=d.report.trim();
@@ -220,7 +223,7 @@ $("f").onsubmit=async e=>{
   
   const r=await post(d);
   
-  thud(.8);page={mast:d.agency,date:(27+Number(d.day))+" December 2026  ·  Day "+d.day+"  ·  "+d.committee,title:d.type+" from "+d.committee,by:"By the "+d.agency+" correspondent",body:body||files.length+" file(s) filed with this story."};
+  thud(.8);page={mast:d.agency,date:(27+Number(d.day))+" December 2026  ·  Day "+d.day+"  ·  "+d.committee,title:(!body&&files.every(x=>x.kind==="Questions")?"Questions":d.type)+" from "+d.committee,by:"By the "+d.agency+" correspondent",body:body||files.length+" file(s) filed with this story."};
   $("mast").textContent=page.mast;$("dateline").textContent=page.date;$("line").textContent=page.title;$("byline").textContent=page.by;$("story").textContent=page.body;$("meta").textContent="Your story is with the newsroom.";
   $("done").classList.add("on");
   $("report").value="";inputs.forEach(i=>{i.value="";i.show()});$("bar").style.display="none";$("bar").firstChild.style.width=0;
