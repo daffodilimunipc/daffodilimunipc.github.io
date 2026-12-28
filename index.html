@@ -151,7 +151,7 @@ const API="https://script.google.com/macros/s/AKfycbxrB4mFK8TU6eOgWE7ZR2gWrWklZW
 const $=id=>document.getElementById(id);
 ["Reuters","Agence France-Presse","Associated Press","BBC News","Al Jazeera","CNN International","The New York Times","The Guardian","Bloomberg","Deutsche Welle","Xinhua","TASS","NHK World-Japan","The Hindu","Dawn","The Daily Star","Africanews","Sky News","Dhaka Tribune","The Washington Post"].forEach(a=>$("agency").add(new Option(a)));
 const chips=(name,list,checked)=>list.forEach((v,i)=>$(name).insertAdjacentHTML("beforeend",`<label><input type="radio" name="${name}" value="${v}" required ${checked&&!i?"checked":""}><span>${v}</span></label>`));
-chips("committee",["Arab League","DISEC","ICJ","IOM","OPEC","UNDP","UNHRC","UNICEF","UNESCO","জাতীয় সংসদ"]);
+chips("committee",["Arab League","DISEC","ICJ","IOM","OPEC","UNDP","UNHRC","UNICEF","UNSC","জাতীয় সংসদ"]);
 chips("type",["Breaking News","Live Update","Crisis Update"],true);
 const today={28:1,29:2,30:3}[new Date().getDate()]||1;
 [1,2,3].forEach(n=>$("day").insertAdjacentHTML("beforeend",`<label><input type="radio" name="day" value="${n}" ${n==today?"checked":""}>Day ${n}</label>`));
@@ -175,7 +175,7 @@ const shutter=()=>{noise(.025,4200,.5,0,.8,"highpass");tone(180,.04,.12);noise(.
 document.addEventListener("change",e=>{if(e.target.closest("#f"))shutter()});$("report").addEventListener("input",key);
 showDay(today);showType("Breaking News");
 $("day").onchange=e=>{showDay(e.target.value);day=e.target.value;hl=0;tickText()};$("type").onchange=e=>showType(e.target.value);
-const FULL=["League of Arab States","Disarmament and International Security Committee","International Court of Justice","International Organization for Migration","Organization of the Petroleum Exporting Countries","United Nations Development Programme","United Nations Human Rights Council","United Nations Children’s Fund","United Nations Educational, Scientific and Cultural Organization","Jatiya Sangsad, Parliament of Bangladesh"];
+const FULL=["League of Arab States","Disarmament and International Security Committee","International Court of Justice","International Organization for Migration","Organization of the Petroleum Exporting Countries","United Nations Development Programme","United Nations Human Rights Council","United Nations Children’s Fund","United Nations Security Council","Jatiya Sangsad, Parliament of Bangladesh"];
 [...$("committee").children].forEach((l,i)=>l.style.animationDelay=i*70+"ms");
 $("committee").onchange=()=>{const p=$("full");p.className="";p.textContent=FULL[[...document.querySelectorAll("[name=committee]")].findIndex(x=>x.checked)];void p.offsetWidth;p.className="go"};
 const inputs=[...document.querySelectorAll("[data-kind]")];
