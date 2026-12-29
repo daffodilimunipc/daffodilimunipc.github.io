@@ -137,7 +137,7 @@ header .emblem img{animation:shot 1s both}
 <form id="f">
 <section class="glass"><h2>News agency</h2><select name="agency" id="agency" required><option value="">Choose your agency</option></select></section>
 <section class="glass"><h2>Committee</h2><div class="chips" id="committee"></div><p id="full" aria-live="polite"></p></section>
-<section class="glass"><h2>Day</h2><div class="seg" id="day"><i id="pill"></i></div><p class="note" id="date"></p><h2 style="margin-top:18px">Type (optional)</h2><div class="chips" id="type"></div><p class="note" id="status"><span class="dot"></span><span id="statusText"></span></p></section>
+<section class="glass"><h2>Day</h2><div class="seg" id="day"><i id="pill"></i></div><p class="note" id="date"></p><h2 style="margin-top:18px">Type</h2><div class="chips" id="type"></div><p class="note" id="status"><span class="dot"></span><span id="statusText"></span></p></section>
 <section class="glass"><h2>News</h2><textarea name="report" id="report" maxlength="30000" placeholder="Write the news…"></textarea></section>
 <section class="glass"><h2>Uploads</h2><div class="ups">
 <label class="up"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"/></svg><b>Interview</b><small>Video or audio</small><input type="file" data-kind="Interview" multiple accept="video/*,audio/*"></label>
@@ -174,7 +174,6 @@ const tone=(freq,dur,vol,delay=0,end=freq)=>{if(muted)return;try{const c=ctx(),t
 const shutter=()=>{noise(.025,4200,.5,0,.8,"highpass");tone(180,.04,.12);noise(.05,2400,.6,.085,2)},key=()=>{noise(.012,2800+Math.random()*600,.1,0,3)},thud=d=>{tone(130,.22,.6,d,45);noise(.08,900,.8,d,.7,"lowpass");tone(880,.5,.08,d+.22);tone(1320,.6,.06,d+.32)},send=()=>{shutter();[0,.14,.28].forEach((d,i)=>tone(740+i*220,.09,.07,.2+d))};
 document.addEventListener("change",e=>{if(e.target.closest("#f"))shutter()});$("report").addEventListener("input",key);
 showDay(today);showType("");
-let picked="";$("type").addEventListener("click",e=>{const i=e.target;if(i.name!=="type")return;if(i.value===picked){i.checked=false;picked="";showType("")}else picked=i.value});
 $("day").onchange=e=>{showDay(e.target.value);day=e.target.value;hl=0;tickText()};$("type").onchange=e=>showType(e.target.value);
 const FULL=["League of Arab States","Disarmament and International Security Committee","International Court of Justice","International Organization for Migration","Organization of the Petroleum Exporting Countries","United Nations Development Programme","United Nations Human Rights Council","United Nations Children’s Fund","United Nations Security Council","Jatiya Sangsad, Parliament of Bangladesh"];
 [...$("committee").children].forEach((l,i)=>l.style.animationDelay=i*70+"ms");
@@ -197,7 +196,11 @@ $("f").onsubmit=async e=>{
  e.preventDefault();
  const d=Object.fromEntries(new FormData(e.target)),say=t=>$("msg").textContent=t;
  const files=inputs.flatMap(i=>[...i.files].map(f=>({f,kind:d.type==="Questions"&&i.dataset.kind==="Documentation"?"Questions":i.dataset.kind})));
- d.type=d.type||"General";
+ const interview=files.some(x=>x.kind==="Interview");
+ if(!d.type&&!interview)return say("Choose a type.");
+ d.type=d.type||"Interview";
+ if(d.type==="Questions"&&!interview&&!files.some(x=>x.kind==="Questions"))return say("Attach your questions.");
+ if(files.some(x=>x.kind==="Questions"&&!/\.docx?$/i.test(x.f.name)))return say("Questions must be a Microsoft Word file.");
  if(!d.report.trim()&&!files.length)return say("Write the news or add a file.");
  if(files.some(x=>!x.f.size||x.f.size>5e8))return say("Each file must be under 500 MB and not empty.");
  const body=d.report.trim();
@@ -225,7 +228,7 @@ $("f").onsubmit=async e=>{
   thud(.8);page={mast:d.agency,date:(27+Number(d.day))+" December 2026  ·  Day "+d.day+"  ·  "+d.committee,title:(!body&&files.every(x=>x.kind==="Questions")?"Questions":d.type)+" from "+d.committee,by:"By the "+d.agency+" correspondent",body:body||files.length+" file(s) filed with this story."};
   $("mast").textContent=page.mast;$("dateline").textContent=page.date;$("line").textContent=page.title;$("byline").textContent=page.by;$("story").textContent=page.body;$("meta").textContent="Your story is with the newsroom.";
   $("done").classList.add("on");
-  $("report").value="";picked="";e.target.querySelectorAll("[name=type]").forEach(i=>i.checked=false);showType("");inputs.forEach(i=>{i.value="";i.show()});$("bar").style.display="none";$("bar").firstChild.style.width=0;
+  $("report").value="";e.target.querySelectorAll("[name=type]").forEach(i=>i.checked=false);showType("");inputs.forEach(i=>{i.value="";i.show()});$("bar").style.display="none";$("bar").firstChild.style.width=0;
  }catch(err){say("Not sent. Your work is still here, so try again. ("+err.message+")")}
  $("btn").disabled=false;$("btn").className="";$("btn").textContent="Send to newsroom";
 };
